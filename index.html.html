@@ -1,0 +1,134 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مخطط الازدهار 2027</title>
+<meta name="claude:search" content="Arabic right-to-left daily planner for 2027 with a pink glass look. Track habits, tasks, prayers, water, walking, sleep, study, mood and goals, earn points, and review weeks and months.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg1:#ffe3ee;--bg2:#f7d9f2;--ink:#4a1d35;--mut:#8d5673;--pink:#c93c7a;--glass:#ffffff8c;--line:#ffffffd0;--soft:#c93c7a22;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg1:#32121f;--bg2:#24132c;--ink:#ffe6f0;--mut:#d8a4bd;--pink:#ff82b4;--glass:#ffffff12;--line:#ffffff2a;--soft:#ff82b42e}}
+:root[data-theme=dark]{color-scheme:dark;--bg1:#32121f;--bg2:#24132c;--ink:#ffe6f0;--mut:#d8a4bd;--pink:#ff82b4;--glass:#ffffff12;--line:#ffffff2a;--soft:#ff82b42e}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tajawal,Tahoma,sans-serif;color:var(--ink);background:radial-gradient(circle at 90% 8%,#ff8fbd66,transparent 40%),radial-gradient(circle at 5% 55%,#d9a0ff55,transparent 45%),linear-gradient(160deg,var(--bg1),var(--bg2)) fixed}
+main{max-width:560px;margin:auto;padding:16px 14px 150px}
+h1{font-family:'Aref Ruqaa',serif;font-size:2.3rem;margin:0;color:var(--pink)}h2{font-size:1.05rem;margin:0 0 10px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px #9b285c1c}
+.row{display:flex;gap:8px;align-items:center;margin:7px 0}.grow{flex:1;min-width:0}small,.mut{color:var(--mut)}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:14px;background:var(--glass);padding:9px 12px}
+button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--pink)}
+input,textarea{width:100%}input[type=range]{padding:0;accent-color:var(--pink)}textarea{min-height:90px}
+.chk{width:100%;text-align:right;display:flex;gap:10px;align-items:center}.chk i{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid var(--pink);display:grid;place-items:center;font-style:normal;font-size:13px}
+.chk.on{background:var(--soft)}.chk.on i{background:var(--pink);color:var(--bg1)}.chk.on i:after{content:'✓'}
+.x{padding:6px 11px;color:var(--mut)}.pri{background:var(--pink);color:var(--bg1);font-weight:700}
+.ring{width:150px;height:150px;border-radius:50%;margin:auto;display:grid;place-items:center;background:conic-gradient(var(--pink) calc(var(--p)*1%),var(--soft) 0)}
+.ring div{width:122px;height:122px;border-radius:50%;background:var(--bg1);display:grid;place-content:center;text-align:center;font-size:2rem;font-weight:700}
+.cups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cup{height:64px;border:2px solid var(--pink);border-top:0;border-radius:4px 4px 18px 18px;background:none;padding:0}
+.cup.on{background:linear-gradient(transparent 18%,#66b8ffaa 18%)}
+.bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden;flex:1}.bar b{display:block;height:100%;background:var(--pink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal button{padding:5px 0;border-radius:10px;font-size:.8rem}
+nav{position:fixed;bottom:0;right:0;left:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);max-width:560px;margin:auto;border-radius:22px 22px 0 0}
+nav button{padding:6px 2px;font-size:.82rem;border:0;background:none}nav button.on{background:var(--pink);color:var(--bg1)}
+.goal{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}.subs{padding-inline-start:26px}.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.moods button{padding:6px 0;font-size:.75rem}.moods .on{background:var(--soft);border-color:var(--pink)}
+.fx{position:fixed;top:-20px;pointer-events:none;font-size:24px;animation:fall 2.6s ease-in forwards;z-index:9}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+#toast{position:fixed;bottom:140px;right:20px;left:20px;max-width:400px;margin:auto;background:var(--pink);color:var(--bg1);padding:12px;border-radius:16px;text-align:center;font-weight:700}#toast:empty{display:none}
+@media(prefers-reduced-motion:reduce){.fx{display:none}}
+</style></head><body><main id="app">لحظة، نجيب في بياناتك…</main><nav id="nav"></nav><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='planner2027';
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const toD=s=>new Date(s+'T12:00'),add=(s,n)=>{const d=toD(s);d.setDate(d.getDate()+n);return iso(d)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const L=a=>a.map(x=>({id:x[0],n:x[1]}));
+const defMeta=()=>({t:0,theme:'الازدهار',habits:L([['read','قراءة 10 صفحات'],['skin','العناية بالبشرة'],['hair','العناية بالشعر'],['diet','التزمت بدايت 80/20']]),
+other:L([['quran','ورد القرآن'],['sadaqa','صدقة أو عمل خير']]),
+goals:[['study','رفع المعدل'],['study','النجاح في الماث'],['health','الوصول ل 68 كجم'],['health','دايت 80/20'],['health','بشرة وشعر صحي']].map((g,i)=>({id:'g'+i,c:g[0],n:g[1],p:0}))});
+const PR=L([['f','الفجر'],['d','الظهر'],['a','العصر'],['m','المغرب'],['i','العشاء']]),NF=L([['duha','الضحى'],['rawatib','السنن الرواتب'],['witr','الوتر'],['qiyam','قيام الليل']]),DH=L([['am','أذكار الصباح'],['pm','أذكار المساء'],['sl','أذكار النوم']]);
+let S={meta:defMeta(),months:{}},tab='day',day=iso(new Date()),db=null,path='',status='محفوظ في هذا المتصفح فقط';
+try{const c=JSON.parse(localStorage.getItem(KEY));if(c&&c.meta)S=c}catch(e){}
+const blank=()=>({h:{},pr:{},nf:{},dh:{},ot:{},tasks:[],study:[],water:0,walk:false,sleep:0,mood:'',note:'',plan:''});
+const get=k=>({...blank(),...(S.months[k.slice(0,7)]?.days[k]||{})});
+function cache(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const timers={},busy={},dirty={};
+function push(id){if(!db)return;dirty[id]=1;clearTimeout(timers[id]);timers[id]=setTimeout(()=>flush(id),600)}
+async function flush(id){if(busy[id]||!dirty[id])return;busy[id]=1;dirty[id]=0;
+ try{await db.collection(path).doc(id).set(JSON.parse(JSON.stringify(id=='meta'?S.meta:S.months[id])));status='محفوظ في حسابك'}
+ catch(e){status='ما انحفظش في حسابك، محفوظ في المتصفح. خوذي نسخة احتياطية';dirty[id]=1;setTimeout(()=>flush(id),15000)}
+ busy[id]=0;const s=$('#st');if(s)s.textContent=status;if(dirty[id]&&status=='محفوظ في حسابك')flush(id)}
+function save(d){const k=day.slice(0,7),m=S.months[k]||(S.months[k]={t:0,days:{}});m.days[day]=d;m.t=Date.now();cache();push(k)}
+function saveMeta(){S.meta.t=Date.now();cache();push('meta')}
+function score(d){let p=[];S.meta.habits.forEach(h=>p.push(!!d.h[h.id]));PR.forEach(x=>p.push(!!d.pr[x.id]));DH.forEach(x=>p.push(!!d.dh[x.id]));
+ p.push(d.water/8,!!d.walk,Math.min(d.sleep/8,1));[...d.tasks,...d.study].forEach(t=>p.push(!!t.d));return Math.round(100*p.reduce((a,b)=>a+Number(b),0)/p.length)}
+const allTasks=()=>allDays().flatMap(([,d])=>[...(d.tasks||[]),...(d.study||[])]);
+const subDone=(u,ts)=>u.d||ts.some(t=>t.s==u.id&&t.d);
+function prog(g,ts){const u=g.subs||[];if(g.done)return 100;return u.length?Math.round(100*u.filter(x=>subDone(x,ts)).length/u.length):(g.p||0)}
+const openSubs=()=>{const ts=allTasks();return S.meta.goals.filter(g=>!g.done).flatMap(g=>(g.subs||[]).filter(u=>!subDone(u,ts)).map(u=>({id:u.id,n:g.n+' ← '+u.n})))};
+const linker=k=>{const o=openSubs();return o.length?`<select id="s-${k}" style="width:100%" aria-label="ربط المهمة بهدف فرعي"><option value="">بدون ربط بهدف</option>${o.map(u=>`<option value="${u.id}">${esc(u.n)}</option>`).join('')}</select>`:''};
+function goalBox(g,ts){const p=prog(g,ts);return `<div class="goal"><div class="row">${chk(g.done||p==100,'gd:'+g.id,g.n)}${del('rmm:goals:'+g.id)}</div><div class="row"><div class="bar"><b style="width:${p}%"></b></div><b>${p}%</b></div><div class="subs">${(g.subs||[]).map(u=>`<div class="row">${chk(subDone(u,ts),'sub:'+g.id+':'+u.id,u.n)}${del('rms:'+g.id+':'+u.id)}</div>`).join('')}${adder('sub-'+g.id,'هدف فرعي جديد')}</div></div>`}
+const n=o=>Object.values(o).filter(Boolean).length;
+const pts=d=>n(d.h)*5+n(d.pr)*10+n(d.nf)*5+n(d.dh)*3+n(d.ot)*5+(d.water>=8?10:0)+(d.walk?10:0)+(d.sleep>=8?10:0)+[...d.tasks,...d.study].filter(t=>t.d).length*5;
+const allDays=()=>Object.values(S.months).flatMap(m=>Object.entries(m.days));
+const card=(t,b)=>`<section class="card"><h2>${t}</h2>${b}</section>`;
+const chk=(on,a,label)=>`<button class="chk grow ${on?'on':''}" aria-pressed="${!!on}" data-a="${a}"><i></i><span>${esc(label)}</span></button>`;
+const del=a=>`<button class="x" data-a="${a}" aria-label="حذف">×</button>`;
+const adder=(id,ph)=>`<div class="row"><input id="${id}" class="grow" placeholder="${ph}" enterkeyhint="done"><button class="pri" data-a="add:${id}">أضيفي</button></div>`;
+const checks=(list,obj,g)=>list.map(x=>`<div class="row">${chk(obj[x.id],'t:'+g+':'+x.id,x.n)}</div>`).join('');
+const tasks=(d,k)=>d[k].map((t,i)=>`<div class="row">${chk(t.d,'task:'+k+':'+i,t.n)}${del('rm:'+k+':'+i)}</div>`).join('')||'<small>ما فيش مهام لتوا، اكتبي أول وحدة.</small>';
+const views={
+day(d){const y=get(add(day,-1)).plan;return `<section class="card"><div class="ring" style="--p:${score(d)}"><div>${score(d)}%<small style="font-size:.8rem">إنجاز اليوم</small></div></div></section>`+
+(y?card('خطتك من أمس',`<div style="white-space:pre-wrap">${esc(y)}</div>`):'')+
+card('عاداتي اليومية',S.meta.habits.map(h=>`<div class="row">${chk(d.h[h.id],'t:h:'+h.id,h.n)}${del('rmm:habits:'+h.id)}</div>`).join('')+adder('habits','عادة جديدة'))+
+card('مهام اليوم',tasks(d,'tasks')+linker('tasks')+adder('tasks','مهمة جديدة'))},
+din(d){return card('الصلاة في وقتها',checks(PR,d.pr,'pr'))+card('النوافل',checks(NF,d.nf,'nf'))+card('الأذكار',checks(DH,d.dh,'dh'))+
+card('أخرى',S.meta.other.map(h=>`<div class="row">${chk(d.ot[h.id],'t:ot:'+h.id,h.n)}${del('rmm:other:'+h.id)}</div>`).join('')+adder('other','عبادة أخرى'))},
+health(d){return card(`الماء: ${d.water} من 8`,`<div class="cups">${[1,2,3,4,5,6,7,8].map(i=>`<button class="cup ${i<=d.water?'on':''}" data-a="water:${i}" aria-label="كوب ${i}"></button>`).join('')}</div>`)+
+card('المشي (الهدف 30 دقيقة)',chk(d.walk,'walk','مشيت 30 دقيقة'))+
+card(`النوم: ${d.sleep} ساعة (الهدف 8)`,`<div class="row"><button data-a="sleep:-0.5">− نص ساعة</button><div class="bar"><b style="width:${Math.min(100,d.sleep*12.5)}%"></b></div><button data-a="sleep:0.5">+ نص ساعة</button></div>`)},
+study(d){const a=d.study,c=a.filter(t=>t.d).length;return card('دراستي اليوم',`<div class="row"><div class="bar"><b style="width:${a.length?100*c/a.length:0}%"></b></div><span>${c}/${a.length}</span></div>${a.length&&c==a.length?'<p>🎓 تمّيتي مهام دراستك كلها!</p>':''}`+tasks(d,'study')+linker('study')+adder('study','مهمة دراسية (مثلاً: حل تمارين ماث)'))},
+diary(d){return card('مزاجي',`<div class="moods">${[['😍','ممتاز'],['😊','كويس'],['😐','عادي'],['😴','تعبانة'],['😣','متوترة']].map(m=>`<button class="${d.mood==m[1]?'on':''}" data-a="mood:${m[1]}">${m[0]}<br>${m[1]}</button>`).join('')}</div>`)+
+card('يومياتي',`<textarea data-f="note" placeholder="كيف كان يومك؟">${esc(d.note)}</textarea>`)+card('خطة بكرة',`<textarea data-f="plan" placeholder="شني تبي تديري بكرة؟">${esc(d.plan)}</textarea>`)},
+goals(){const ts=allTasks();return `<p class="mut">الشريط يتقدم وحده كل ما تعلّمي على هدف فرعي، أو تكمّلي مهمة مربوطة بيه.</p>`+[['study','أهداف الدراسة'],['health','أهداف الصحة'],['other','أهداف أخرى']].map(c=>card(c[1],S.meta.goals.filter(g=>g.c==c[0]).map(g=>goalBox(g,ts)).join('')+adder('goal-'+c[0],'هدف جديد'))).join('')},
+rewards(){const total=allDays().reduce((a,[,d])=>a+pts({...blank(),...d}),0),lv=[[0,'🌱 بذرة'],[500,'🌿 برعم'],[1500,'🌷 وردة'],[4000,'🌸 بستان'],[10000,'👑 الازدهار']],i=lv.filter(l=>total>=l[0]).length-1,nx=lv[i+1];
+let s=0,k=iso(new Date());if(score(get(k))<50)k=add(k,-1);while(score(get(k))>=50){s++;k=add(k,-1)}
+return card('نقاطي',`<h1>${total}</h1><p>مستواك: ${lv[i][1]}</p>${nx?`<div class="row"><div class="bar"><b style="width:${100*(total-lv[i][0])/(nx[0]-lv[i][0])}%"></b></div></div><small>باقيلك ${nx[0]-total} نقطة وتوصلي ${nx[1]}</small>`:''}<p>🔥 أيام متتالية فوق 50%: ${s}</p>`)+card('كيف تجمعي النقاط','<small>صلاة 10، عادة أو نافلة 5، ذكر 3، مهمة 5، وإكمال الماء أو المشي أو النوم 10 لكل واحد.</small>')},
+review(){const w=add(day,-((toD(day).getDay()+1)%7)),wk=[0,1,2,3,4,5,6].map(i=>add(w,i)),mo=day.slice(0,7),cnt=new Date(+mo.slice(0,4),+mo.slice(5),0).getDate(),md=[...Array(cnt)].map((_,i)=>mo+'-'+String(i+1).padStart(2,'0'));
+const has=k=>!!S.months[k.slice(0,7)]?.days[k],stats=ks=>{const a=ks.filter(has).map(get),sum=f=>a.reduce((x,d)=>x+f(d),0);return `<p>متوسط الإنجاز: <b>${a.length?Math.round(sum(score)/a.length):0}%</b> (${a.length} أيام مسجلة)<br>صلوات في وقتها: ${sum(d=>n(d.pr))}<br>أيام المشي: ${sum(d=>+d.walk)}<br>أيام 8 أكواب: ${sum(d=>+(d.water>=8))}<br>مهام منجزة: ${sum(d=>[...d.tasks,...d.study].filter(t=>t.d).length)}<br>نقاط: ${sum(pts)}</p>`};
+return card('مراجعة الأسبوع',wk.map(k=>`<div class="row"><span style="width:62px">${toD(k).toLocaleDateString('ar-LY',{weekday:'long'})}</span><div class="bar"><b style="width:${has(k)?score(get(k)):0}%"></b></div><small>${has(k)?score(get(k)):0}%</small></div>`).join('')+stats(wk))+
+card('مراجعة الشهر',`<div class="cal">${md.map((k,i)=>`<button data-a="go:${k}" style="${has(k)?`background:color-mix(in srgb,var(--pink) ${score(get(k))*.7}%,transparent)`:''}">${i+1}</button>`).join('')}</div>`+stats(md))},
+backup(){return card('نسخة احتياطية',`<p class="mut">انسخي النص واحفظيه في الملاحظات. للاسترجاع الصقيه هنا واضغطي استرجاع (يضيف الأيام الناقصة وما يمسحش الموجود).</p><textarea id="bk" dir="ltr"></textarea><div class="row"><button class="pri" data-a="export">انسخي بياناتي</button><button data-a="import">استرجاع</button></div>`)}};
+const TABS=[['day','اليوم'],['din','ديني'],['health','صحتي'],['study','دراستي'],['diary','يومياتي'],['goals','أهدافي'],['rewards','مكافآتي'],['review','مراجعتي']];
+function render(){const d=get(day);$('#app').innerHTML=`<header><h1>عام ${esc(S.meta.theme)}</h1><div class="row"><button data-a="shift:-1">السابق</button><input type="date" id="date" class="grow" value="${day}"><button data-a="shift:1">التالي</button></div><small>${toD(day).toLocaleDateString('ar-LY',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small></header>`+(tab!='backup'&&!later&&iso(new Date(S.meta.lastBk||0)).slice(0,7)!=iso(new Date()).slice(0,7)?card('تذكير الشهر: نسخة احتياطية','<div class="row"><button class="pri" data-a="tab:backup">خوذي نسخة توا</button><button data-a="later">بعدين</button></div>'):'')+views[tab](d)+`<p class="row"><small id="st" class="grow">${status}</small><button data-a="tab:backup">نسخة احتياطية</button></p>`;
+$('#nav').innerHTML=TABS.map(t=>`<button class="${t[0]==tab?'on':''}" data-a="tab:${t[0]}">${t[1]}</button>`).join('')}
+let tt;function toast(m){$('#toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',3000)}
+function party(){toast('🎉 برافو! تمّيتي مشي اليوم');for(let i=0;i<40;i++){const e=document.createElement('span');e.className='fx';e.textContent=['🎉','🌸','💖','✨'][i%4];e.style.left=Math.random()*95+'vw';e.style.animationDelay=Math.random()+'s';document.body.append(e);setTimeout(()=>e.remove(),4000)}}
+let armed='',later=false;
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const [a,x,y]=b.dataset.a.split(':'),d=get(day);
+if(a=='later')later=true;else if(a=='tab'){tab=x;scrollTo(0,0)}else if(a=='go'){day=x;tab='day';scrollTo(0,0)}else if(a=='shift')day=add(day,+x);
+else if(a=='t'){d[x]={...d[x],[y]:!d[x][y]};save(d)}
+else if(a=='task'){d[x]=d[x].map((t,i)=>i==y?{...t,d:!t.d}:t);save(d)}
+else if(a=='rm'||a=='rmm'){if(armed!=b.dataset.a){armed=b.dataset.a;b.textContent='متأكدة؟';return}armed='';
+ if(a=='rm'){d[x]=d[x].filter((_,i)=>i!=y);save(d)}else{S.meta[x]=S.meta[x].filter(i=>i.id!=y);saveMeta()}}
+else if(a=='gd'){const g=S.meta.goals.find(g=>g.id==x);g.done=!(g.done||prog(g,allTasks())==100);if(!g.done){g.p=0;(g.subs||[]).forEach(u=>u.d=false);if(prog(g,allTasks())==100)toast('الهدف مكتمل بمهامك المربوطة')}saveMeta()}
+else if(a=='sub'){const g=S.meta.goals.find(g=>g.id==x),u=g.subs.find(u=>u.id==y),ts=allTasks();if(!u.d&&subDone(u,ts))return toast('مكتمل من مهمة مربوطة، شيلي الصح من المهمة');u.d=!u.d;g.done=false;saveMeta()}
+else if(a=='rms'){if(armed!=b.dataset.a){armed=b.dataset.a;b.textContent='متأكدة؟';return}armed='';const g=S.meta.goals.find(g=>g.id==x);g.subs=g.subs.filter(u=>u.id!=y);saveMeta()}
+else if(a=='add'){const v=$('#'+x).value.trim();if(!v)return toast('اكتبي حاجة الأول');
+ if(x=='tasks'||x=='study'){d[x]=[...d[x],{n:v,d:false,s:$('#s-'+x)?.value||''}];save(d)}else{if(x.startsWith('sub-')){const g=S.meta.goals.find(g=>g.id==x.slice(4));g.subs=[...(g.subs||[]),{id:uid(),n:v,d:false}];g.done=false}else if(x.startsWith('goal-'))S.meta.goals.push({id:uid(),c:x.slice(5),n:v,p:0});else S.meta[x].push({id:uid(),n:v});saveMeta()}}
+else if(a=='water'){d.water=d.water==+x?x-1:+x;save(d);if(d.water==8)toast('💧 وصلتي 8 أكواب!')}
+else if(a=='walk'){d.walk=!d.walk;save(d);if(d.walk)party()}
+else if(a=='sleep'){d.sleep=Math.max(0,Math.min(16,d.sleep+ +x));save(d)}
+else if(a=='mood'){d.mood=x;save(d)}
+else if(a=='export'){const t=$('#bk');S.meta.lastBk=Date.now();saveMeta();t.value=JSON.stringify(S);t.select();try{await navigator.clipboard.writeText(t.value);toast('انتسخت')}catch(e){toast('حددي النص وانسخيه بإيدك')}return}
+else if(a=='import'){try{const o=JSON.parse($('#bk').value);if(!o.months||!o.meta)throw 0;for(const [k,m] of Object.entries(o.months)){const c=S.months[k]||(S.months[k]={t:0,days:{}});c.days={...m.days,...c.days};c.t=Date.now();push(k)}
+ if(!S.meta.t){S.meta=o.meta;saveMeta()}cache();toast('تم الاسترجاع')}catch(e){return toast('النص مش نسخة صحيحة')}}
+render()});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.f){const d=get(day);d[t.dataset.f]=t.value;save(d)}
+});
+document.addEventListener('change',e=>{if(e.target.id=='date'&&e.target.value){day=e.target.value;render()}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName=='INPUT'&&!e.isComposing){const b=e.target.parentNode.querySelector('.pri');if(b)b.click()}});
+const limit=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error('timeout')),ms))]);
+(async()=>{try{if(window.claude?.use){const [store,user]=await limit(Promise.all([claude.use('db'),claude.use('user')]),10000);
+if(store&&user){path='data/users/'+await limit(Promise.resolve(user.id()),10000);const q=await limit(store.collection(path).get(),10000);
+if(q.metadata?.fromCache&&!q.docs.length)throw 0;
+const seen={};q.docs.forEach(s=>{const v=JSON.parse(JSON.stringify(s.data())),id=s.id;seen[id]=v.t;const c=id=='meta'?S.meta:S.months[id];if(!c||v.t>=c.t){if(id=='meta')S.meta=v;else S.months[id]=v}});
+db=store;status='محفوظ في حسابك';cache();
+if(S.meta.t>(seen.meta||0))push('meta');Object.keys(S.months).forEach(k=>{if(S.months[k].t>(seen[k]||0))push(k)})}}}catch(e){}render()})();
+</script></body></html>
